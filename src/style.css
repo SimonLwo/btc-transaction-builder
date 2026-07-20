@@ -1,0 +1,31 @@
+:root { font-family: Inter, system-ui, sans-serif; color: #171717; background: #f4f4f5; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 32px 16px; }
+.card { max-width: 720px; margin: 0 auto; background: white; padding: 28px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+h1 { margin: 0 0 6px; }
+.sub { margin: 0 0 24px; color: #666; }
+label { display: block; margin-top: 16px; margin-bottom: 6px; font-weight: 600; }
+input, textarea { width: 100%; border: 1px solid #d4d4d8; border-radius: 8px; padding: 11px 12px; font: inherit; }
+textarea { resize: vertical; word-break: break-all; }
+button { border: 1px solid #d4d4d8; background: #fff; border-radius: 8px; padding: 10px 14px; cursor: pointer; font-weight: 600; }
+button:hover { background: #f4f4f5; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+.primary { width: 100%; margin-top: 22px; background: #171717; color: white; border-color: #171717; }
+.primary:hover { background: #333; }
+.row { display: flex; gap: 12px; align-items: center; margin-top: 10px; }
+.query-actions { display: flex; align-items: center; gap: 8px; }
+.help { width: 32px; height: 32px; padding: 0; border-radius: 999px; font-size: 16px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; background: #fafafa; }
+.help:hover { background: #ececec; }
+#balance { color: #555; font-size: 14px; }
+.summary { margin-top: 18px; padding: 14px; background: #f5f5f5; border-radius: 8px; line-height: 1.7; }
+.hidden { display: none; }
+.status { min-height: 24px; margin-top: 14px; }
+.error { color: #b91c1c; }
+.warning { margin: 18px 0 0; color: #92400e; font-size: 14px; }
+.qr-panel { margin-top: 18px; padding: 16px; border: 1px solid #e5e7eb; border-radius: 12px; background: linear-gradient(180deg, #fafafa 0%, #f8fafc 100%); }
+.qr-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.qr-header label { margin: 0; }
+.qr-hint { color: #6b7280; font-size: 13px; }
+.qr-status { min-height: 20px; margin-bottom: 12px; color: #4b5563; font-size: 14px; }
+.qr-code { display: flex; justify-content: center; align-items: center; min-height: 272px; padding: 12px; background: white; border: 1px dashed #d1d5db; border-radius: 10px; overflow: hidden; }
+.qr-code img { width: 256px; height: 256px; image-rendering: pixelated; }

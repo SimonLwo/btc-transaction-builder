@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BTC PSBT 工作台</title>
+  </head>
+  <body>
+    <main class="card">
+      <h1>BTC PSBT 工作台</h1>
+      <p class="sub">面向演示与原型验证的主网交易构造界面 · 仅支持 bc1q 原生隔离见证地址</p>
+
+      <label>发送地址</label>
+      <input id="sender" placeholder="bc1q..." autocomplete="off" />
+
+      <div class="row">
+        <div class="query-actions">
+          <button id="loadUtxos">查询 UTXO</button>
+          <button
+            type="button"
+            class="help"
+            aria-label="为什么要先查询 UTXO"
+            title="UTXO 是你地址里真正可花费的‘零钱’。比特币交易不能像普通账户那样直接从 balance 自动扣款，构造 PSBT 前必须先知道有哪些 UTXO 可用，才能选择输入、计算找零和手续费。"
+          >?</button>
+        </div>
+        <span id="balance">尚未查询</span>
+      </div>
+
+      <label>收款地址</label>
+      <input id="recipient" placeholder="bc1q... / bc1p... / 1... / 3..." autocomplete="off" />
+
+      <label>发送金额（BTC）</label>
+      <input id="amount" type="number" min="0" step="0.00000001" placeholder="0.001" />
+
+      <label>费率（sat/vB）</label>
+      <input id="feeRate" type="number" min="1" step="1" value="2" />
+
+      <button id="build" class="primary">构造未签名 PSBT</button>
+
+      <section id="summary" class="summary hidden"></section>
+
+      <label>PSBT（Base64）</label>
+      <textarea id="psbt" rows="8" readonly placeholder="构造后显示"></textarea>
+      <button id="copy" disabled>复制 PSBT</button>
+
+      <section class="qr-panel">
+        <div class="qr-header">
+          <label>PSBT 二维码</label>
+          <span class="qr-hint">适合短 PSBT 预览与扫码传输</span>
+        </div>
+        <div id="qrStatus" class="qr-status">构造后显示二维码</div>
+        <div id="qrCode" class="qr-code"></div>
+      </section>
+
+      <p id="status" class="status"></p>
+      <p class="warning">不要在此页面输入私钥或助记词。请先用小额资金测试。</p>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
