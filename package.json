@@ -1,18 +1,22 @@
 {
-  "name": "btc-psbt-minimal",
+  "name": "btc-transaction-builder",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check": "node --check src/main.js && node --check src/api.js && node --check src/amount.js && node --check src/transaction.js && node --check src/psbt.js"
+  },
+  "engines": {
+    "node": ">=20.19.0"
   },
   "dependencies": {
     "bitcoinjs-lib": "7.0.1",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
-    "vite": "7.0.4"
+    "vite": "7.3.6"
   }
 }

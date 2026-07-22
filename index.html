@@ -3,11 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BTC PSBT 工作台</title>
+    <title>BTC Transaction Builder</title>
   </head>
   <body>
     <main class="card">
-      <h1>BTC PSBT 工作台</h1>
+      <h1>BTC Transaction Builder</h1>
       <p class="sub">面向演示与原型验证的主网交易构造界面 · 仅支持 bc1q 原生隔离见证地址</p>
 
       <label>发送地址</label>
@@ -15,7 +15,7 @@
 
       <div class="row">
         <div class="query-actions">
-          <button id="loadUtxos">查询 UTXO</button>
+          <button id="loadUtxos">查询 UTXO 与费率</button>
           <button
             type="button"
             class="help"
@@ -26,14 +26,32 @@
         <span id="balance">尚未查询</span>
       </div>
 
+      <section id="utxoPanel" class="utxo-panel hidden">
+        <h2>最近的 UTXO</h2>
+        <div id="recentUtxos" class="utxo-list"></div>
+        <details id="allUtxosDetails" class="all-utxos">
+          <summary id="allUtxosSummary">显示全部 UTXO</summary>
+          <div id="allUtxos" class="utxo-list"></div>
+        </details>
+      </section>
+
       <label>收款地址</label>
       <input id="recipient" placeholder="bc1q... / bc1p... / 1... / 3..." autocomplete="off" />
 
       <label>发送金额（BTC）</label>
       <input id="amount" type="number" min="0" step="0.00000001" placeholder="0.001" />
 
-      <label>费率（sat/vB）</label>
-      <input id="feeRate" type="number" min="1" step="1" value="2" />
+      <label for="feePreset">建议费率</label>
+      <select id="feePreset" disabled>
+        <option>查询后显示 mempool.space 建议</option>
+      </select>
+      <p id="feeHint" class="field-hint">不同档位可能相同，这通常表示当前网络较空闲。</p>
+
+      <div id="customFeeField" class="hidden">
+        <label for="feeRate">自定义费率（sat/vB）</label>
+        <input id="feeRate" type="number" min="1" max="10000" step="0.1" value="2" />
+      </div>
+      <p id="feePreview" class="fee-preview muted">查询当前发送地址的 UTXO 后，可实时估算矿工费。</p>
 
       <button id="build" class="primary">构造未签名 PSBT</button>
 

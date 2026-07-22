@@ -1,4 +1,4 @@
-# BTC PSBT 构造器（最低可运行版）
+# BTC Transaction Builder
 
 这是一个教学与原型用途的浏览器应用：
 
@@ -42,6 +42,16 @@ Local: http://localhost:5173/
 - 没有经过安全审计，不应直接用于大额资金。
 - 只处理已确认 UTXO。
 - 发送地址暂不支持 Taproot、P2SH、Legacy。
-- 费率与虚拟字节数使用 P2WPKH 的保守估算，签名后的真实大小可能略有差异。
+- 输入按 P2WPKH 的保守签名大小估算，输出按实际脚本长度计算；签名后的真实大小仍可能略有差异。
+- 会阻止低于常用节点转发策略 dust 阈值的收款或找零输出。
 - UTXO 选择只是“从大到小凑够”，不是隐私或费用最优算法。
 - 查询阶段依赖 mempool.space，因此不是完全离线应用；PSBT 构造本身在浏览器本地完成。
+
+## 开发检查
+
+```bash
+npm run check
+npm run build
+```
+
+项目要求 Node.js 20.19 或更高版本。依赖目录 `node_modules/` 不应提交到 Git。
